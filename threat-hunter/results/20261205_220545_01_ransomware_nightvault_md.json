@@ -1,0 +1,885 @@
+{
+  "input_type": "report",
+  "source_name": "01_ransomware_nightvault.md",
+  "summary": "Between 2 and 9 October 2026, ransomware affiliate GLASS ORCHID breached a regional healthcare provider by exploiting a Fortinet SSL-VPN flaw (CVE-2026-21762) and deployed NightVault ransomware to 340 Windows servers. The actor used Cobalt Strike, LSASS dumping, Mimikatz, AdFind discovery, RDP and PsExec lateral movement. Roughly 480 GB of data was exfiltrated to MEGA with rclone before defenses were disabled, logs cleared, shadow copies deleted and files encrypted.",
+  "threat_actors": [
+    {
+      "name": "GLASS ORCHID",
+      "description": "Financially motivated ransomware affiliate that deployed NightVault ransomware against a regional healthcare provider."
+    }
+  ],
+  "malware": [
+    {
+      "name": "NightVault",
+      "description": "Ransomware encryptor (nv.exe) that appended .nvault to files and dropped README_NIGHTVAULT.txt."
+    },
+    {
+      "name": "Cobalt Strike Beacon",
+      "description": "Beacon implant (svchost32.exe) downloaded via PowerShell and used for HTTPS C2."
+    }
+  ],
+  "tools": [
+    {
+      "name": "Cobalt Strike",
+      "description": "Offensive framework whose Beacon was used for command and control."
+    },
+    {
+      "name": "Mimikatz",
+      "description": "Credential dumping tool (m.exe) run on a domain controller."
+    },
+    {
+      "name": "AdFind",
+      "description": "Used to enumerate Active Directory computer objects."
+    },
+    {
+      "name": "PsExec",
+      "description": "Used to push the ransomware binary to remote hosts via the ADMIN$ share."
+    },
+    {
+      "name": "rclone",
+      "description": "Used to exfiltrate staged data to MEGA cloud storage."
+    },
+    {
+      "name": "7-Zip",
+      "description": "Used to archive staged data in C:\\PerfLogs\\1\\."
+    },
+    {
+      "name": "comsvcs.dll MiniDump",
+      "description": "Native DLL invoked via rundll32 to dump LSASS memory."
+    },
+    {
+      "name": "nltest",
+      "description": "Used to enumerate domain trusts."
+    },
+    {
+      "name": "wevtutil",
+      "description": "Used to clear the Security event log."
+    },
+    {
+      "name": "vssadmin",
+      "description": "Used to delete volume shadow copies."
+    }
+  ],
+  "iocs": [
+    {
+      "type": "ipv4",
+      "value": "198.51.100.23",
+      "context": "Resolution of C2 domain update-cdn-microsoft.com",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.45",
+      "context": "Source IP of VPN exploitation",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.77",
+      "context": "Backup C2 on port 8443",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "update-cdn-microsoft.com",
+      "context": "Cobalt Strike C2 / payload download domain",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "url",
+      "value": "https://update-cdn-microsoft.com/api/v2/sync",
+      "context": "Cobalt Strike Beacon download URL",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "a781bc531efd451225738a58a4264015",
+      "context": "Mimikatz m.exe",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "74986aaa7880d12802a9dcf60e3bd95667d9dfecdb03d807c6e27d0beb5c053b",
+      "context": "Cobalt Strike Beacon svchost32.exe",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "7e3b3bf8e6e0fad2ebc774464e14418a1fc716aa72b49779d0e2788352c9c0d1",
+      "context": "NightVault encryptor nv.exe",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "a5cf8cd404f8cafa8f546b7dcec97cd2b79318f88e8e606baaadb29f9b4ada21",
+      "context": "rclone.exe used for exfiltration",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "email",
+      "value": "recovery@nightvault-support.top",
+      "context": "Ransom negotiation contact",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "cve",
+      "value": "CVE-2026-21762",
+      "context": "Fortinet SSL-VPN vulnerability exploited for initial access",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "file_path",
+      "value": "C:\\PerfLogs\\1",
+      "context": "",
+      "sources": [
+        "regex"
+      ]
+    },
+    {
+      "type": "file_path",
+      "value": "C:\\PerfLogs\\1\\",
+      "context": "Exfiltration staging directory",
+      "sources": [
+        "llm"
+      ]
+    },
+    {
+      "type": "file_path",
+      "value": "C:\\ProgramData\\Microsoft\\svchost32.exe",
+      "context": "Beacon drop location",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "file_path",
+      "value": "C:\\Windows\\System32\\comsvcs.dll",
+      "context": "",
+      "sources": [
+        "regex"
+      ]
+    },
+    {
+      "type": "file_name",
+      "value": "adfind.exe",
+      "context": "",
+      "sources": [
+        "regex"
+      ]
+    },
+    {
+      "type": "file_name",
+      "value": "m.exe",
+      "context": "Mimikatz binary",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "file_name",
+      "value": "nv.exe",
+      "context": "NightVault encryptor",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "file_name",
+      "value": "powershell.exe",
+      "context": "",
+      "sources": [
+        "regex"
+      ]
+    },
+    {
+      "type": "file_name",
+      "value": "rclone.exe",
+      "context": "Exfiltration tool",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "file_name",
+      "value": "README_NIGHTVAULT.txt",
+      "context": "Ransom note",
+      "sources": [
+        "llm"
+      ]
+    },
+    {
+      "type": "file_name",
+      "value": "rundll32.exe",
+      "context": "",
+      "sources": [
+        "regex"
+      ]
+    },
+    {
+      "type": "file_name",
+      "value": "svchost32.exe",
+      "context": "",
+      "sources": [
+        "regex"
+      ]
+    },
+    {
+      "type": "registry_key",
+      "value": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\EdgeUpdate",
+      "context": "Run key persistence",
+      "sources": [
+        "regex",
+        "llm"
+      ]
+    },
+    {
+      "type": "other",
+      "value": ".nvault",
+      "context": "Encrypted file extension",
+      "sources": [
+        "llm"
+      ]
+    },
+    {
+      "type": "other",
+      "value": "MicrosoftEdgeUpdateCore",
+      "context": "Scheduled task name used for persistence",
+      "sources": [
+        "llm"
+      ]
+    }
+  ],
+  "behaviours": [
+    {
+      "description": "Exploited Fortinet SSL-VPN vulnerability for initial access",
+      "evidence": "exploiting an unpatched Fortinet SSL-VPN appliance (CVE-2026-21762)",
+      "basis": "observed"
+    },
+    {
+      "description": "Authenticated to VPN with a harvested service account",
+      "evidence": "authenticated using a harvested service account",
+      "basis": "observed"
+    },
+    {
+      "description": "Ran hidden, encoded PowerShell to download Cobalt Strike Beacon",
+      "evidence": "powershell.exe -nop -w hidden -enc ...",
+      "basis": "observed"
+    },
+    {
+      "description": "Beacon masqueraded as svchost32.exe in ProgramData\\Microsoft",
+      "evidence": "written to C:\\ProgramData\\Microsoft\\svchost32.exe",
+      "basis": "observed"
+    },
+    {
+      "description": "Persistence via scheduled task masquerading as Edge update",
+      "evidence": "scheduled task named \"MicrosoftEdgeUpdateCore\"",
+      "basis": "observed"
+    },
+    {
+      "description": "Persistence via HKCU Run key",
+      "evidence": "Run key HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\EdgeUpdate",
+      "basis": "observed"
+    },
+    {
+      "description": "Dumped LSASS via rundll32 comsvcs.dll MiniDump and ran Mimikatz on DC",
+      "evidence": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump",
+      "basis": "observed"
+    },
+    {
+      "description": "Enumerated AD computers, domain trusts and Domain Admins group",
+      "evidence": "adfind.exe -f objectcategory=computer ... nltest /domain_trusts ... net group \"Domain Admins\" /domain",
+      "basis": "observed"
+    },
+    {
+      "description": "Lateral movement over RDP with compromised domain admin account",
+      "evidence": "moved laterally with RDP using a compromised domain admin account",
+      "basis": "observed"
+    },
+    {
+      "description": "PsExec used to push ransomware via ADMIN$ share",
+      "evidence": "used PsExec to push the ransomware binary to remote hosts via the ADMIN$ share",
+      "basis": "observed"
+    },
+    {
+      "description": "HTTPS C2 to lookalike domain plus backup C2 on port 8443",
+      "evidence": "Beacon traffic used HTTPS to update-cdn-microsoft[.]com ... backup C2 at 203.0.113.77 on port 8443",
+      "basis": "observed"
+    },
+    {
+      "description": "Staged data locally in 7-Zip archives",
+      "evidence": "staged in C:\\PerfLogs\\1\\ as 7-Zip archives",
+      "basis": "observed"
+    },
+    {
+      "description": "Exfiltrated ~480 GB to MEGA using rclone",
+      "evidence": "exfiltrated to MEGA cloud storage using rclone",
+      "basis": "observed"
+    },
+    {
+      "description": "Disabled Microsoft Defender via Group Policy",
+      "evidence": "disabled Microsoft Defender via Group Policy",
+      "basis": "observed"
+    },
+    {
+      "description": "Cleared Security event log",
+      "evidence": "wevtutil cl Security",
+      "basis": "observed"
+    },
+    {
+      "description": "Deleted volume shadow copies",
+      "evidence": "vssadmin delete shadows /all /quiet",
+      "basis": "observed"
+    },
+    {
+      "description": "Encrypted files with NightVault and dropped ransom note",
+      "evidence": "appended the extension `.nvault` and dropped the note README_NIGHTVAULT.txt",
+      "basis": "observed"
+    }
+  ],
+  "attack_mappings": [
+    {
+      "technique_id": "T1003.001",
+      "technique_name": "OS Credential Dumping: LSASS Memory",
+      "tactics": [
+        "Credential Access"
+      ],
+      "behaviour": "LSASS dump via comsvcs and Mimikatz",
+      "evidence": "dumped LSASS memory using `rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump`",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1003/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1008",
+      "technique_name": "Fallback Channels",
+      "tactics": [
+        "Command and Control"
+      ],
+      "behaviour": "Backup C2 server",
+      "evidence": "a backup C2 at 203.0.113.77 on port 8443",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1008/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1018",
+      "technique_name": "Remote System Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "behaviour": "AdFind computer enumeration",
+      "evidence": "adfind.exe -f objectcategory=computer",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1018/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1021.001",
+      "technique_name": "Remote Services: Remote Desktop Protocol",
+      "tactics": [
+        "Lateral Movement"
+      ],
+      "behaviour": "RDP lateral movement",
+      "evidence": "moved laterally with RDP using a compromised domain admin account",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1021/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1021.002",
+      "technique_name": "Remote Services: SMB/Windows Admin Shares",
+      "tactics": [
+        "Lateral Movement"
+      ],
+      "behaviour": "PsExec via ADMIN$",
+      "evidence": "PsExec to push the ransomware binary to remote hosts via the ADMIN$ share",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1021/002/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1027.010",
+      "technique_name": "Obfuscated Files or Information: Command Obfuscation",
+      "tactics": [
+        "Stealth"
+      ],
+      "behaviour": "Encoded PowerShell command",
+      "evidence": "ran obfuscated PowerShell (`powershell.exe -nop -w hidden -enc ...`)",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1027/010/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1036.004",
+      "technique_name": "Masquerading: Masquerade Task or Service",
+      "tactics": [
+        "Stealth"
+      ],
+      "behaviour": "Task named like Edge update",
+      "evidence": "scheduled task named \"MicrosoftEdgeUpdateCore\"",
+      "basis": "observed",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1036/004/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1036.005",
+      "technique_name": "Masquerading: Match Legitimate Resource Name or Location",
+      "tactics": [
+        "Stealth"
+      ],
+      "behaviour": "svchost32.exe in ProgramData\\Microsoft",
+      "evidence": "C:\\ProgramData\\Microsoft\\svchost32.exe",
+      "basis": "observed",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1036/005/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1053.005",
+      "technique_name": "Scheduled Task/Job: Scheduled Task",
+      "tactics": [
+        "Execution",
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "behaviour": "Scheduled task persistence",
+      "evidence": "scheduled task named \"MicrosoftEdgeUpdateCore\"",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1053/005/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1059.001",
+      "technique_name": "Command and Scripting Interpreter: PowerShell",
+      "tactics": [
+        "Execution"
+      ],
+      "behaviour": "Encoded PowerShell download",
+      "evidence": "powershell.exe -nop -w hidden -enc ...",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1059/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1069.002",
+      "technique_name": "Permission Groups Discovery: Domain Groups",
+      "tactics": [
+        "Discovery"
+      ],
+      "behaviour": "Domain Admins enumeration",
+      "evidence": "net group \"Domain Admins\" /domain",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1069/002/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1071.001",
+      "technique_name": "Application Layer Protocol: Web Protocols",
+      "tactics": [
+        "Command and Control"
+      ],
+      "behaviour": "HTTPS Beacon C2",
+      "evidence": "Beacon traffic used HTTPS to update-cdn-microsoft[.]com",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1071/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1074.001",
+      "technique_name": "Data Staged: Local Data Staging",
+      "tactics": [
+        "Collection"
+      ],
+      "behaviour": "Staging in C:\\PerfLogs\\1\\",
+      "evidence": "staged in C:\\PerfLogs\\1\\ as 7-Zip archives",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1074/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1078",
+      "technique_name": "Valid Accounts",
+      "tactics": [
+        "Stealth",
+        "Persistence",
+        "Privilege Escalation",
+        "Initial Access"
+      ],
+      "behaviour": "Use of harvested service account",
+      "evidence": "authenticated using a harvested service account",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1078/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1078.002",
+      "technique_name": "Valid Accounts: Domain Accounts",
+      "tactics": [
+        "Stealth",
+        "Persistence",
+        "Privilege Escalation",
+        "Initial Access"
+      ],
+      "behaviour": "Compromised domain admin account",
+      "evidence": "using a compromised domain admin account",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1078/002/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1087.002",
+      "technique_name": "Account Discovery: Domain Account",
+      "tactics": [
+        "Discovery"
+      ],
+      "behaviour": "AD enumeration with AdFind",
+      "evidence": "AdFind was used to enumerate the Active Directory domain",
+      "basis": "observed",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1087/002/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1105",
+      "technique_name": "Ingress Tool Transfer",
+      "tactics": [
+        "Command and Control"
+      ],
+      "behaviour": "Beacon download",
+      "evidence": "to download a Cobalt Strike Beacon from hxxps://update-cdn-microsoft[.]com/api/v2/sync",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1105/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1133",
+      "technique_name": "External Remote Services",
+      "tactics": [
+        "Persistence",
+        "Initial Access"
+      ],
+      "behaviour": "Access via SSL-VPN",
+      "evidence": "authenticated using a harvested service account",
+      "basis": "observed",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1133/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "tactics": [
+        "Initial Access"
+      ],
+      "behaviour": "VPN exploitation",
+      "evidence": "exploited CVE-2026-21762 on the internet-facing VPN appliance",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1190/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1218.011",
+      "technique_name": "System Binary Proxy Execution: Rundll32",
+      "tactics": [
+        "Stealth"
+      ],
+      "behaviour": "rundll32 comsvcs MiniDump",
+      "evidence": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1218/011/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1482",
+      "technique_name": "Domain Trust Discovery",
+      "tactics": [
+        "Discovery"
+      ],
+      "behaviour": "nltest domain trusts",
+      "evidence": "nltest /domain_trusts",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1482/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1484.001",
+      "technique_name": "Domain or Tenant Policy Modification: Group Policy Modification",
+      "tactics": [
+        "Defense Impairment",
+        "Privilege Escalation"
+      ],
+      "behaviour": "Defender disabled via GPO",
+      "evidence": "disabled Microsoft Defender via Group Policy",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1484/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1486",
+      "technique_name": "Data Encrypted for Impact",
+      "tactics": [
+        "Impact"
+      ],
+      "behaviour": "NightVault encryption",
+      "evidence": "appended the extension `.nvault` and dropped the note README_NIGHTVAULT.txt",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1486/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1490",
+      "technique_name": "Inhibit System Recovery",
+      "tactics": [
+        "Impact"
+      ],
+      "behaviour": "Shadow copy deletion",
+      "evidence": "vssadmin delete shadows /all /quiet",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1490/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1547.001",
+      "technique_name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "behaviour": "Run key persistence",
+      "evidence": "Run key HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\EdgeUpdate",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1547/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1560.001",
+      "technique_name": "Archive Collected Data: Archive via Utility",
+      "tactics": [
+        "Collection"
+      ],
+      "behaviour": "7-Zip archiving",
+      "evidence": "as 7-Zip archives",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1560/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1564.003",
+      "technique_name": "Hide Artifacts: Hidden Window",
+      "tactics": [
+        "Stealth"
+      ],
+      "behaviour": "PowerShell hidden window",
+      "evidence": "-w hidden",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1564/003/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1567.002",
+      "technique_name": "Exfiltration Over Web Service: Exfiltration to Cloud Storage",
+      "tactics": [
+        "Exfiltration"
+      ],
+      "behaviour": "rclone to MEGA",
+      "evidence": "exfiltrated to MEGA cloud storage using rclone",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1567/002/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1569.002",
+      "technique_name": "System Services: Service Execution",
+      "tactics": [
+        "Execution"
+      ],
+      "behaviour": "PsExec remote execution",
+      "evidence": "used PsExec to push the ransomware binary",
+      "basis": "inferred",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1569/002/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1570",
+      "technique_name": "Lateral Tool Transfer",
+      "tactics": [
+        "Lateral Movement"
+      ],
+      "behaviour": "Pushing ransomware to remote hosts",
+      "evidence": "push the ransomware binary to remote hosts",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1570/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1571",
+      "technique_name": "Non-Standard Port",
+      "tactics": [
+        "Command and Control"
+      ],
+      "behaviour": "C2 on port 8443",
+      "evidence": "203.0.113.77 on port 8443",
+      "basis": "observed",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1571/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1583.001",
+      "technique_name": "Acquire Infrastructure: Domains",
+      "tactics": [
+        "Resource Development"
+      ],
+      "behaviour": "Lookalike Microsoft domain for C2",
+      "evidence": "update-cdn-microsoft[.]com",
+      "basis": "inferred",
+      "confidence": "low",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1583/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1685",
+      "technique_name": "Disable or Modify Tools",
+      "tactics": [
+        "Defense Impairment"
+      ],
+      "behaviour": "Disabling Microsoft Defender",
+      "evidence": "disabled Microsoft Defender via Group Policy",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1685/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1685.005",
+      "technique_name": "Disable or Modify Tools: Clear Windows Event Logs",
+      "tactics": [
+        "Defense Impairment"
+      ],
+      "behaviour": "Security log cleared",
+      "evidence": "wevtutil cl Security",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1685/005/",
+      "note": ""
+    }
+  ],
+  "rejected_mappings": [],
+  "targeted_sectors": [
+    "Healthcare",
+    "Manufacturing"
+  ],
+  "targeted_platforms": [
+    "Windows",
+    "Fortinet SSL-VPN"
+  ],
+  "warnings": [],
+  "usage": {
+    "model": "claude-opus-5-5",
+    "served_by": "claude-opus-5-5",
+    "input_tokens": 19600,
+    "output_tokens": 6536,
+    "cost_usd": 0.22691,
+    "latency_s": 44.51
+  },
+  "hunt_plan": null,
+  "sigma_rules": []
+}

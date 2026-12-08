@@ -1,0 +1,202 @@
+{
+  "input_type": "hypothesis",
+  "source_name": "analyst hypothesis",
+  "summary": "Hypothesis that APT29 (Midnight Blizzard) is abusing OAuth applications in the organisation's Microsoft 365 tenant for persistent, stealthy access to mailboxes and data. Likely behaviours include compromising a legacy or test account, creating or consenting to malicious OAuth apps with high-privilege Graph/EWS permissions, and accessing email via those apps. No concrete indicators were supplied.",
+  "threat_actors": [
+    {
+      "name": "APT29",
+      "description": "Russian state-linked actor (a.k.a. Midnight Blizzard, Cozy Bear) known for abusing OAuth applications and cloud identities for persistent mailbox access."
+    }
+  ],
+  "malware": [],
+  "tools": [
+    {
+      "name": "Microsoft Graph API / EWS",
+      "description": "Legitimate APIs likely used by the malicious OAuth app to read mailbox contents."
+    }
+  ],
+  "iocs": [],
+  "behaviours": [
+    {
+      "description": "Adversary abuses OAuth applications in the M365 tenant, such as registering or consenting to malicious apps",
+      "evidence": "APT29 may be abusing OAuth apps in our M365 tenant",
+      "basis": "observed"
+    },
+    {
+      "description": "Initial access through compromised cloud account, e.g. password spraying against legacy or test tenant accounts",
+      "evidence": "APT29 may be abusing OAuth apps in our M365 tenant",
+      "basis": "inferred"
+    },
+    {
+      "description": "Grant of high-privilege permissions or roles (e.g. full_access_as_app, Mail.Read) to OAuth apps or service principals",
+      "evidence": "abusing OAuth apps",
+      "basis": "inferred"
+    },
+    {
+      "description": "Mailbox and data collection via the OAuth app using Graph/EWS",
+      "evidence": "abusing OAuth apps in our M365 tenant",
+      "basis": "inferred"
+    },
+    {
+      "description": "Persistence via long-lived app credentials/secrets and additional cloud credentials added to apps",
+      "evidence": "abusing OAuth apps",
+      "basis": "inferred"
+    },
+    {
+      "description": "Use of residential proxy infrastructure to blend in with normal user traffic",
+      "evidence": "APT29 known tradecraft",
+      "basis": "inferred"
+    }
+  ],
+  "attack_mappings": [
+    {
+      "technique_id": "T1078.004",
+      "technique_name": "Valid Accounts: Cloud Accounts",
+      "tactics": [
+        "Stealth",
+        "Persistence",
+        "Privilege Escalation",
+        "Initial Access"
+      ],
+      "behaviour": "Use of compromised cloud accounts to access the tenant",
+      "evidence": "APT29 known to compromise legacy/test tenant accounts",
+      "basis": "inferred",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1078/004/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1090.002",
+      "technique_name": "Proxy: External Proxy",
+      "tactics": [
+        "Command and Control"
+      ],
+      "behaviour": "Residential proxies used to mask source of access",
+      "evidence": "APT29 known tradecraft",
+      "basis": "inferred",
+      "confidence": "low",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1090/002/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1098.001",
+      "technique_name": "Account Manipulation: Additional Cloud Credentials",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "behaviour": "Adding secrets or certificates to apps/service principals",
+      "evidence": "OAuth apps need credentials; actor adds them for durable access",
+      "basis": "inferred",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1098/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1098.003",
+      "technique_name": "Account Manipulation: Additional Cloud Roles",
+      "tactics": [
+        "Persistence",
+        "Privilege Escalation"
+      ],
+      "behaviour": "Granting elevated permissions/roles to apps",
+      "evidence": "abusing OAuth apps",
+      "basis": "inferred",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1098/003/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1110.003",
+      "technique_name": "Brute Force: Password Spraying",
+      "tactics": [
+        "Credential Access"
+      ],
+      "behaviour": "Password spraying against tenant accounts",
+      "evidence": "APT29 known tradecraft for obtaining initial account access",
+      "basis": "inferred",
+      "confidence": "low",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1110/003/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1114.002",
+      "technique_name": "Email Collection: Remote Email Collection",
+      "tactics": [
+        "Collection"
+      ],
+      "behaviour": "Reading mailboxes via app permissions",
+      "evidence": "M365 tenant OAuth abuse typically targets mail",
+      "basis": "inferred",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1114/002/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1528",
+      "technique_name": "Steal Application Access Token",
+      "tactics": [
+        "Credential Access"
+      ],
+      "behaviour": "OAuth tokens obtained and used for access",
+      "evidence": "abusing OAuth apps",
+      "basis": "inferred",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1528/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1550.001",
+      "technique_name": "Use Alternate Authentication Material: Application Access Token",
+      "tactics": [
+        "Lateral Movement"
+      ],
+      "behaviour": "Authenticating with app tokens, bypassing MFA",
+      "evidence": "abusing OAuth apps",
+      "basis": "inferred",
+      "confidence": "medium",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1550/001/",
+      "note": ""
+    },
+    {
+      "technique_id": "T1671",
+      "technique_name": "Cloud Application Integration",
+      "tactics": [
+        "Persistence"
+      ],
+      "behaviour": "Malicious OAuth apps registered or consented to for persistence",
+      "evidence": "abusing OAuth apps in our M365 tenant",
+      "basis": "observed",
+      "confidence": "high",
+      "validated": true,
+      "url": "https://attack.mitre.org/techniques/T1671/",
+      "note": ""
+    }
+  ],
+  "rejected_mappings": [],
+  "targeted_sectors": [],
+  "targeted_platforms": [
+    "Microsoft 365",
+    "Azure AD / Entra ID",
+    "Exchange Online"
+  ],
+  "warnings": [],
+  "usage": {
+    "model": "claude-sonnet-5-5",
+    "served_by": "claude-sonnet-5-5",
+    "input_tokens": 18183,
+    "output_tokens": 1728,
+    "cost_usd": 0.021624,
+    "latency_s": 10.62
+  },
+  "hunt_plan": null,
+  "sigma_rules": []
+}

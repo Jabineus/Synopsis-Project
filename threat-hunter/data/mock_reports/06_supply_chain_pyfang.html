@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 26.8.2.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		h1 { margin-bottom: 0.08in; background: transparent; page-break-after: avoid }
+		h1.western { font-weight: bold; font-size: 18pt; font-family: "Liberation Sans", sans-serif }
+		h1.cjk { font-weight: bold; font-size: 18pt; font-family: "AR PL SungtiL GB" }
+		h1.ctl { font-weight: bold; font-family: "Noto Sans Devanagari"; font-size: 18pt }
+		h2 { margin-top: 0.14in; margin-bottom: 0.08in; background: transparent; page-break-after: avoid }
+		h2.western { font-weight: bold; font-size: 16pt; font-family: "Liberation Sans", sans-serif }
+		h2.cjk { font-weight: bold; font-size: 16pt; font-family: "AR PL SungtiL GB" }
+		h2.ctl { font-weight: bold; font-family: "Noto Sans Devanagari"; font-size: 16pt }
+		td p { widows: 0; orphans: 0; background: transparent }
+		th p { orphans: 0; widows: 0; text-align: center; font-weight: bold; background: transparent }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><h1 class="western">
+Report: Malicious PyPI Packages Deliver &quot;PyFang&quot; Backdoor
+to Developers (fictional)</h1>
+<h2 class="western">Summary</h2>
+<p>In November 2026, researchers found 14 typosquatted Python
+packages on PyPI (for example <font face="Liberation Mono, monospace">reqeusts-toolbelt</font>,&nbsp;<font face="Liberation Mono, monospace">colourama-utils</font>,
+and <font face="Liberation Mono, monospace">boto3-sessionx</font>)
+that installed a backdoor named PyFang on developer workstations&nbsp;and
+CI/CD runners. The packages had been downloaded around 9,000 times.
+No attribution to a known actor has&nbsp;been made.</p>
+<h2 class="western">Technical details</h2>
+<p>The malicious code lives in <font face="Liberation Mono, monospace">setup.py</font>
+and runs at install time. It base64-decodes a second-stage script
+and&nbsp;writes it to <font face="Liberation Mono, monospace">~/.cache/pip/.pyfang/agent.py</font>
+on Linux/macOS or <font face="Liberation Mono, monospace">%APPDATA%\pyfang\agent.py</font>
+on Windows.</p>
+<p>Persistence:</p>
+<ul>
+	<li><p>Linux: a user crontab entry <font face="Liberation Mono, monospace">@reboot
+	python3 ~/.cache/pip/.pyfang/agent.py</font> and a systemd user
+	service&nbsp;<font face="Liberation Mono, monospace">/home/&lt;user&gt;/.config/systemd/user/pip-cache.service</font>.</p></li>
+	<li><p>macOS: LaunchAgent
+	<font face="Liberation Mono, monospace">~/Library/LaunchAgents/com.pip.cache.plist</font>.</p></li>
+	<li><p>Windows: Run key
+	HKCU\Software\Microsoft\Windows\CurrentVersion\Run\PipCache.</p></li>
+</ul>
+<p>Capabilities:</p>
+<ul>
+	<li><p>Harvests environment variables, <font face="Liberation Mono, monospace">~/.aws/credentials</font>,
+	<font face="Liberation Mono, monospace">~/.ssh/id_rsa</font>,
+	<font face="Liberation Mono, monospace">.git-credentials</font>,
+	<font face="Liberation Mono, monospace">.npmrc</font>&nbsp;and
+	GitHub tokens, and CI secrets exposed to build jobs.</p></li>
+	<li><p>Executes shell commands received from the C2 server.</p></li>
+	<li><p>Uses DNS TXT queries to <font face="Liberation Mono, monospace">cdn-pypi-mirror[.]dev</font>
+	as a fallback C2 channel.</p></li>
+</ul>
+<p>Exfiltration goes over HTTPS POST to
+hxxps://pypi-telemetry[.]io/upload and to the IP 192.0.2.201.</p>
+<h2 class="western">Indicators</h2>
+<table width="100%" cellpadding="4" cellspacing="0">
+	<col width="128*"/>
+	<col width="128*"/>
+	<thead>
+		<tr valign="top">
+			<th width="50%" style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0.04in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in"><p align="left">
+				Package</p>
+			</th>
+			<th width="50%" style="border: 1px solid #000000; padding: 0.04in"><p align="left">
+				SHA256 of wheel</p>
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td width="50%" style="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in"><p align="left">
+				reqeusts-toolbelt 1.0.4</p>
+			</td>
+			<td width="50%" style="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0.04in"><p align="left">
+				0296bfaa9f1fb3c614af2b9e1fb70aa75fbb6a62dda433ecb192d525c475a64b</p>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td width="50%" style="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: none; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0in"><p align="left">
+				colourama-utils 0.4.9</p>
+			</td>
+			<td width="50%" style="border-top: none; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; padding-top: 0in; padding-bottom: 0.04in; padding-left: 0.04in; padding-right: 0.04in"><p align="left">
+				9b41ca69f2e8ebbd27a20d5de8447784010f4fb0134c58df9b08e89181b4dbfb</p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<p><br/>
+<br/>
+
+</p>
+<p>Network: pypi-telemetry[.]io, cdn-pypi-mirror[.]dev, 192.0.2.201</p>
+<p><br/>
+<br/>
+
+</p>
+</body>
+</html>

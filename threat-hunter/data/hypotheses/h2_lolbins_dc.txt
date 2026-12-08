@@ -1,0 +1,1 @@
+We suspect an actor with hands-on-keyboard access is using built-in Windows tools (living off the land) on our domain controllers to dump credentials from NTDS.dit and move laterally using WMI and remote services, while avoiding traditional malware.

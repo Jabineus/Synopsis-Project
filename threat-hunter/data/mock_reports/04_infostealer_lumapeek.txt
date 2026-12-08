@@ -1,0 +1,38 @@
+MALWARE ANALYSIS REPORT: LUMAPEEK INFOSTEALER (fictional sample set)
+
+Overview
+LumaPeek is a commodity information stealer sold as malware-as-a-service on underground forums for USD 250
+per month. Since July 2026 it has been distributed through malvertising: search ads for popular software
+(e.g. "Notepad++ download", "7zip") lead to cloned download sites such as notepad-plusplus-download[.]site and
+7zip-official[.]online that serve a trojanised MSI installer.
+
+Sample details
+  Installer: Notepad++_8.7_x64.msi  SHA256 c81a8f1fa2d79de35e520a1ae6ba7de3b3f206654930ebfc70316925bcdee7f7
+  Loader:    NppUpdater.dll         SHA256 1993ce4f603732b41502721f4a888f185ff8ef06656a1c64b0037ca3ba1e9040
+  Payload:   lumapeek.bin (decrypted in memory)  MD5 6c28fca580b03a6f9a6d73e17b9c0433
+
+Infection chain
+1. The MSI runs a custom action that executes a PowerShell script hidden in the MSI binary table.
+2. The script adds an exclusion for C:\Users\Public\ to Microsoft Defender using Add-MpPreference and
+   drops NppUpdater.dll there.
+3. The DLL is executed with `rundll32.exe C:\Users\Public\NppUpdater.dll,DllRegisterServer`.
+4. The loader decrypts the LumaPeek payload with AES and injects it into a newly spawned, suspended
+   instance of explorer.exe (process hollowing).
+
+Capabilities
+- Steals saved credentials, cookies and autofill data from Chrome, Edge, Firefox and Brave by reading the
+  browser SQLite databases and decrypting them with DPAPI.
+- Targets cryptocurrency wallet extensions (MetaMask, Phantom) and desktop wallets.
+- Collects Discord and Telegram session tokens.
+- Takes a screenshot and gathers system information (hostname, OS version, installed AV, public IP via
+  hxxp://api.ipify[.]org).
+- Checks for virtual machines and sandboxes (looks for VBoxService.exe, vmtoolsd.exe) and exits if found.
+
+Exfiltration and C2
+Stolen data is zipped in memory and sent via HTTP POST to hxxp://192.0.2[.]14/gate.php . A fallback channel
+uses the Telegram Bot API (api.telegram.org) with bot token abuse. Additional C2 hosts:
+  lumapanel[.]xyz
+  198.51.100[.]102
+
+The malware does not establish persistence; it is a one-shot stealer that deletes itself with
+`cmd.exe /c timeout 3 & del /f /q "<path>"`.

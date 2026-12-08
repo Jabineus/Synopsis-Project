@@ -1,0 +1,128 @@
+{
+  "report": "01_ransomware_nightvault.md",
+  "iocs": [
+    [
+      "ipv4",
+      "203.0.113.45"
+    ],
+    [
+      "ipv4",
+      "198.51.100.23"
+    ],
+    [
+      "ipv4",
+      "203.0.113.77"
+    ],
+    [
+      "domain",
+      "update-cdn-microsoft.com"
+    ],
+    [
+      "url",
+      "https://update-cdn-microsoft.com/api/v2/sync"
+    ],
+    [
+      "sha256",
+      "74986aaa7880d12802a9dcf60e3bd95667d9dfecdb03d807c6e27d0beb5c053b"
+    ],
+    [
+      "sha256",
+      "a5cf8cd404f8cafa8f546b7dcec97cd2b79318f88e8e606baaadb29f9b4ada21"
+    ],
+    [
+      "sha256",
+      "7e3b3bf8e6e0fad2ebc774464e14418a1fc716aa72b49779d0e2788352c9c0d1"
+    ],
+    [
+      "md5",
+      "a781bc531efd451225738a58a4264015"
+    ],
+    [
+      "email",
+      "recovery@nightvault-support.top"
+    ],
+    [
+      "cve",
+      "CVE-2026-21762"
+    ]
+  ],
+  "acceptable_iocs": [
+    [
+      "domain",
+      "nightvault-support.top"
+    ]
+  ],
+  "techniques": [
+    "T1190",
+    "T1078",
+    "T1059.001",
+    "T1105",
+    "T1053.005",
+    "T1547.001",
+    "T1003.001",
+    "T1482",
+    "T1069.002",
+    "T1021.001",
+    "T1021.002",
+    "T1071.001",
+    "T1560.001",
+    "T1567.002",
+    "T1685",
+    "T1685.005",
+    "T1490",
+    "T1486"
+  ],
+  "acceptable_techniques": [
+    "T1078.002",
+    "T1027",
+    "T1027.010",
+    "T1087.002",
+    "T1018",
+    "T1569.002",
+    "T1570",
+    "T1571",
+    "T1573",
+    "T1573.002",
+    "T1074.001",
+    "T1484.001",
+    "T1218.011",
+    "T1036",
+    "T1036.005",
+    "T1133",
+    "T1657",
+    "T1003",
+    "T1087",
+    "T1069",
+    "T1059",
+    "T1021",
+    "T1567",
+    "T1560",
+    "T1070",
+    "T1685",
+    "T1547",
+    "T1053",
+    "T1071",
+    "T1219",
+    "T1489",
+    "T1491.001",
+    "T1588.002",
+    "T1008",
+    "T1036.004",
+    "T1564.003",
+    "T1583.001"
+  ],
+  "malware": [
+    "NightVault",
+    "Cobalt Strike"
+  ],
+  "tools": [
+    "Mimikatz",
+    "AdFind",
+    "PsExec",
+    "rclone",
+    "7-Zip"
+  ],
+  "actors": [
+    "GLASS ORCHID"
+  ]
+}

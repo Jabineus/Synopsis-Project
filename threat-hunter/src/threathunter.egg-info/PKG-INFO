@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: threathunter
+Version: 0.1.0
+Summary: AI-assisted threat hunting tool (Milestone 1: TI extraction + ATT&CK mapping)
+Requires-Python: >=3.10
+Requires-Dist: anthropic
+Requires-Dist: pydantic>=2.7
+Requires-Dist: streamlit
+Requires-Dist: python-dotenv
+Requires-Dist: pypdf
+Requires-Dist: requests

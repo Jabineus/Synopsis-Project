@@ -1,0 +1,1 @@
+Following a public exploit for our Jenkins version, an attacker could have gained code execution on Linux build servers and deployed a cryptominer, maintaining persistence through cron jobs or systemd services and disabling security monitoring. Suspected C2 IP from threat feed: 203.0.113.140.

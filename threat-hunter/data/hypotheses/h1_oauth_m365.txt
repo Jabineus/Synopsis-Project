@@ -1,0 +1,1 @@
+A financially motivated threat actor may have compromised user accounts in our Microsoft 365 tenant via adversary-in-the-middle phishing, and could be using malicious OAuth application consent and inbox forwarding rules to maintain access to finance mailboxes and steal invoice data for business email compromise.

@@ -1,0 +1,101 @@
+{
+  "report": "02_apt_phishing_coppermantis.md",
+  "iocs": [
+    [
+      "email",
+      "hr-portal@aerodyne-careers.net"
+    ],
+    [
+      "domain",
+      "aerodyne-careers.net"
+    ],
+    [
+      "domain",
+      "graph-msft-sync.com"
+    ],
+    [
+      "domain",
+      "cdn.officeupdates-eu.net"
+    ],
+    [
+      "ipv4",
+      "192.0.2.150"
+    ],
+    [
+      "sha256",
+      "35fc1b984e63fc0170eeb0d9681ab54cc5787bb3824c8803df2dd394511761cd"
+    ],
+    [
+      "sha1",
+      "c2b5d42eaaa15531315df1edf221b7552504da9e"
+    ],
+    [
+      "url",
+      "https://graph-msft-sync.com/v1.0/me/drive/sync"
+    ]
+  ],
+  "acceptable_iocs": [],
+  "techniques": [
+    "T1566.001",
+    "T1204.002",
+    "T1553.005",
+    "T1574.001",
+    "T1053.005",
+    "T1071.001",
+    "T1059.003",
+    "T1113",
+    "T1056.001",
+    "T1033",
+    "T1082",
+    "T1016",
+    "T1039",
+    "T1560.001",
+    "T1041",
+    "T1539",
+    "T1550.004"
+  ],
+  "acceptable_techniques": [
+    "T1218.011",
+    "T1112",
+    "T1027",
+    "T1140",
+    "T1036",
+    "T1036.005",
+    "T1036.008",
+    "T1036.003",
+    "T1573",
+    "T1573.002",
+    "T1029",
+    "T1083",
+    "T1135",
+    "T1114",
+    "T1114.002",
+    "T1005",
+    "T1583.001",
+    "T1585.002",
+    "T1566",
+    "T1204",
+    "T1574",
+    "T1059",
+    "T1056",
+    "T1560",
+    "T1550",
+    "T1547.009",
+    "T1204.001",
+    "T1027.013",
+    "T1105",
+    "T1001",
+    "T1070",
+    "T1564.001",
+    "T1132"
+  ],
+  "malware": [
+    "INKSHADE"
+  ],
+  "tools": [
+    "WinRAR"
+  ],
+  "actors": [
+    "COPPER MANTIS"
+  ]
+}
