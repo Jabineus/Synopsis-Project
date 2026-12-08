@@ -59,7 +59,7 @@ python scripts/benchmark_models.py                  # Opus 5.5 vs Sonnet 5.5 vs 
 python scripts/benchmark_models.py --rescore results/benchmark_raw.json   # re-score without API calls
 ```
 
-This writes `results/model_comparison.md` with precision, recall and F1 for ATT&CK techniques and IOCs,
+This writes `results/model_comparison.md` with precision, recall and F1 (harmonic mean) for ATT&CK techniques and IOCs,
 entity recall, latency and cost per report, plus a recommendation.
 
 ## How it works
@@ -98,4 +98,4 @@ See `docs/architecture.md` and `docs/requirements.md` for details.
 | `data/gold/` | hand-labelled expected IOCs, techniques and entities for scoring |
 | `tests/` | pytest suite |
 
-All mock data is fictional. IPs use documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24).
+All mock data is fictional.
